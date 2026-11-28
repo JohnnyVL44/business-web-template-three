@@ -1,0 +1,37 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Products from "../components/Products.astro";
+import Location from "../components/Location.astro";
+import Contact from "../components/Contact.astro";
+import Differentiators from "../components/Differentiators.astro";
+import About from "../components/About.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import Footer from "../components/Footer.astro";
+
+import { business } from "../data/business";
+---
+
+<MainLayout business={business}>
+
+  <Header business={business} />
+
+  <Hero business={business} />
+
+  <!-- <Products business={business} /> -->
+
+  <Contact business={business} />
+  
+  <Location business={business} />
+
+  <Differentiators business={business} />
+
+  <About business={business} />
+
+  <WhatsAppButton business={business} />
+
+  <Footer business={business} />
+
+</MainLayout>

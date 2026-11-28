@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+import type { Business } from "../types/business";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{business.name}</title>
+
+    <meta name="description" content={business.description} />
+
+    <link rel="icon" href={business.favicon} />
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<script>
+  import "../scripts/reveal.js";
+</script>

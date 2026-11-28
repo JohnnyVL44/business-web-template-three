@@ -1,0 +1,102 @@
+---
+import type { Business } from "../types/business";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+const differentiators = business.differentiators;
+---
+
+<section
+  id="diferenciadores"
+  data-reveal
+  class="relative w-full py-20 md:py-14 px-6 bg-olive-900 overflow-hidden"
+>
+  <!-- Iluminación decorativa -->
+  <div
+    class="absolute w-[500px] h-[500px] bg-amber-200/20 rounded-full blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+  ></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto">
+
+    <!-- Encabezado -->
+    <div class="max-w-2xl mx-auto text-center mb-12">
+      <span class="text-sm font-semibold uppercase tracking-widest text-amber-200">
+        Nuestra propuesta
+      </span>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-white mt-3 mb-4">
+        {differentiators.title}
+      </h2>
+
+      <p class="text-olive-100 text-base md:text-lg leading-relaxed">
+        Conoce las razones por las que somos una excelente opción para ti.
+      </p>
+    </div>
+
+    <!-- Tarjetas -->
+    <div
+      class="relative max-w-5xl mx-auto bg-white/10 backdrop-blur-xl rounded-2xl border border-white/40 shadow-[0_0_50px_rgba(220,227,195,0.15)] p-6 md:p-8"
+    >
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {differentiators.items.map((item) => (
+          <article
+            class="bg-white/5 border border-white/30 rounded-xl p-7 hover:bg-white/10 hover:border-amber-200/70 transition-all duration-300 hover:-translate-y-1"
+          >
+
+            <!-- Icono -->
+            <div class="w-14 h-14 flex items-center justify-center rounded-xl bg-amber-100 text-olive-900 mb-6">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {item.icon === "award" && (
+                  <>
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="m8.2 13.5-1.3 8 5.1-3 5.1 3-1.3-8" />
+                  </>
+                )}
+
+                {item.icon === "briefcase-business" && (
+                  <>
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    <path d="M2 12h20" />
+                  </>
+                )}
+
+                {item.icon === "shield-check" && (
+                  <>
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </>
+                )}
+              </svg>
+            </div>
+
+            <!-- Contenido -->
+            <h3 class="text-xl font-semibold text-white mb-3">
+              {item.title}
+            </h3>
+
+            <p class="text-olive-100 leading-relaxed">
+              {item.description}
+            </p>
+
+          </article>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,95 @@
+---
+import type { Business } from "../types/business";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+
+const carouselImages =
+  business.hero.images?.filter((image) => image.trim() !== "") ?? [];
+
+const hasCarousel = carouselImages.length > 1;
+
+const displayImages = hasCarousel
+  ? carouselImages
+  : [business.hero.image];
+---
+
+<section
+  id="inicio"
+  data-reveal
+  data-hero
+  class="relative w-full min-h-[520px] md:min-h-[650px] flex items-center justify-center overflow-hidden bg-gray-900"
+>
+  <!-- Imágenes -->
+  <div class="absolute inset-0">
+    {displayImages.map((image, index) => (
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        data-hero-slide
+        class={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+          index === 0 ? "opacity-100" : "opacity-0"
+        }`}
+        loading={index === 0 ? "eager" : "lazy"}
+        fetchpriority={index === 0 ? "high" : "auto"}
+        decoding="async"
+      />
+    ))}
+  </div>
+
+  <!-- Capa oscura -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- Contenido -->
+  <div class="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center text-white">
+
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6">
+      {business.name}
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-amber-100 leading-relaxed mb-9">
+      {business.hero.description}
+    </p>
+
+    {business.hero.buttonText && business.hero.buttonLink && (
+      <a
+        href={business.hero.buttonLink}
+        class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-amber-100 text-olive-900 font-semibold hover:bg-white hover:text-olive-900 transition-colors duration-300 shadow-lg"
+      >
+        {business.hero.buttonText}
+      </a>
+    )}
+
+  </div>
+
+  <!-- Flechas del carrusel -->
+  {hasCarousel && (
+    <>
+      <button
+        type="button"
+        data-hero-prev
+        aria-label="Imagen anterior"
+        class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/30 border border-white/40 text-white hover:bg-white hover:text-black transition-colors duration-300"
+      >
+        &#10094;
+      </button>
+
+      <button
+        type="button"
+        data-hero-next
+        aria-label="Imagen siguiente"
+        class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/30 border border-white/40 text-white hover:bg-white hover:text-black transition-colors duration-300"
+      >
+        &#10095;
+      </button>
+    </>
+  )}
+</section>
+
+<script>
+  import "../scripts/hero.js";
+</script>

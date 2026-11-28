@@ -1,0 +1,132 @@
+---
+import type { Business } from "../types/business";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+const navigation = business.navigation;
+---
+
+<header class="relative z-50 w-full bg-blue-950 text-white shadow-md">
+
+  <div class="mx-auto max-w-7xl px-6">
+
+    <div class="flex h-20 items-center justify-between">
+
+      <!-- Logo y nombre -->
+      <a
+        href="#inicio"
+        class="group flex items-center gap-3"
+        aria-label={`Ir al inicio de ${business.name}`}
+      >
+
+        {business.logo && (
+          <img
+            src={business.logo}
+            alt={business.name}
+            class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        )}
+
+        <span class="font-serif text-xl font-bold tracking-wide text-white transition-colors duration-300 group-hover:text-blue-200 md:text-2xl">
+          {business.name}
+        </span>
+
+      </a>
+
+      <!-- Navegación desktop -->
+      <nav
+        class="hidden items-center gap-1 md:flex"
+        aria-label="Navegación principal"
+      >
+
+        {navigation.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-lg px-4 py-2.5 text-sm font-medium text-white/90 transition-all duration-300 hover:bg-white/10 hover:text-white"
+          >
+            {item.label}
+          </a>
+        ))}
+
+      </nav>
+
+      <!-- Botón menú móvil -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-all duration-300 hover:border-white/40 hover:bg-white/20 md:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+
+        <!-- Icono abrir -->
+        <svg
+          id="menu-open-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+        </svg>
+
+        <!-- Icono cerrar -->
+        <svg
+          id="menu-close-icon"
+          class="hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+
+      </button>
+
+    </div>
+
+    <!-- Navegación móvil -->
+    <nav
+      id="mobile-menu"
+      class="hidden flex-col gap-1 border-t border-white/15 py-4 md:hidden"
+      aria-label="Navegación móvil"
+    >
+
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class="flex items-center rounded-lg px-4 py-3 text-sm font-medium text-white/90 transition-colors duration-300 hover:bg-white/10 hover:text-white"
+        >
+          {item.label}
+        </a>
+      ))}
+
+    </nav>
+
+  </div>
+
+</header>
+
+<script>
+  import "../scripts/header.js";
+</script>

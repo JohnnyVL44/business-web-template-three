@@ -1,0 +1,180 @@
+
+---
+import type { Business } from "../types/business";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+const location = business.location;
+---
+
+<section
+  id="ubicacion"
+  data-reveal
+  class="w-full py-20 md:py-28 bg-white"
+>
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Encabezado -->
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#87964f]">
+          <span class="w-8 h-px bg-[#87964f]"></span>
+          Nuestra ubicación
+        </span>
+
+        <h2 class="text-3xl md:text-5xl font-bold text-[#343d25] mt-5">
+          Visítanos
+        </h2>
+
+        <p class="text-[#62694f] text-base md:text-lg mt-4 leading-relaxed">
+          Encuéntranos fácilmente y conoce nuestros horarios de atención.
+        </p>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2 text-sm text-[#62694f]">
+        <span class="w-2 h-2 rounded-full bg-[#87964f]"></span>
+        Estamos aquí para atenderte
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+      <!-- Información -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+
+        <!-- Dirección -->
+        <article class="bg-[#f5f5ed] rounded-2xl p-6 md:p-7 border border-[#e5e8d8]">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#343d25] flex items-center justify-center text-white">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+
+            <h3 class="text-lg font-semibold text-[#343d25]">
+              Dirección
+            </h3>
+          </div>
+
+          <p class="text-[#343d25] leading-relaxed font-medium">
+            {location.address}
+          </p>
+
+          <p class="text-[#62694f] text-sm mt-2">
+            {location.city}
+          </p>
+        </article>
+
+        <!-- Horarios -->
+        <article class="flex-1 bg-[#343d25] rounded-2xl p-6 md:p-7 text-white">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-[#dce3c3] flex items-center justify-center text-[#343d25]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+
+            <h3 class="text-lg font-semibold">
+              Horarios de atención
+            </h3>
+          </div>
+
+          <div class="flex flex-col">
+            {location.schedule.map((item) => (
+              <div class="flex justify-between items-center gap-4 py-3 border-b border-white/15 last:border-0">
+                <span class="text-[#dce3c3] text-sm">
+                  {item.day}
+                </span>
+
+                <span
+                  class:list={[
+                    "text-sm font-medium text-right",
+                    item.hours.toLowerCase() === "cerrado"
+                      ? "text-amber-200"
+                      : "text-white"
+                  ]}
+                >
+                  {item.hours}
+                </span>
+              </div>
+            ))}
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Mapa -->
+      <div class="lg:col-span-8 min-h-[350px] lg:min-h-[520px] rounded-2xl overflow-hidden border border-[#dce3c3] bg-[#f5f5ed] shadow-sm">
+        {location.mapUrl ? (
+          <iframe
+            src={location.mapUrl}
+            width="100%"
+            height="100%"
+            style="border:0; min-height: 350px;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            title={`Ubicación de ${business.name}`}
+          ></iframe>
+        ) : (
+          <div class="w-full h-full min-h-[350px] flex flex-col items-center justify-center text-center p-8">
+            <div class="w-16 h-16 rounded-2xl bg-[#dce3c3] flex items-center justify-center text-[#343d25] mb-5">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </div>
+
+            <p class="font-semibold text-[#343d25] text-lg">
+              Ubicación del negocio
+            </p>
+
+            <p class="text-sm text-[#62694f] mt-2">
+              El mapa estará disponible próximamente.
+            </p>
+          </div>
+        )}
+      </div>
+
+    </div>
+  </div>
+</section>

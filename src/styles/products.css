@@ -1,0 +1,57 @@
+
+/* Ocultar productos que no pertenecen al filtro */
+.product-hidden {
+  display: none !important;
+}
+
+/* Paleta automática para las categorías */
+
+.category-color-0 {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.category-color-1 {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.category-color-2 {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.category-color-3 {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+.category-color-4 {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.category-color-5 {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+
+.category-color-6 {
+  background-color: #cffafe;
+  color: #0e7490;
+}
+
+.category-color-7 {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.category-color-8 {
+  background-color: #ccfbf1;
+  color: #0f766e;
+}
+
+.category-color-9 {
+  background-color: #ffedd5;
+  color: #c2410c;
+}

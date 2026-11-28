@@ -1,0 +1,130 @@
+
+---
+import type { Business } from "../types/business";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+const about = business.about;
+---
+
+<section
+  id="nosotros"
+  data-reveal
+  class="relative w-full py-20 md:py-28 bg-[#f5f5ed] overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Encabezado -->
+    <div class="max-w-3xl mb-14 md:mb-20">
+      <span class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#87964f]">
+        <span class="w-8 h-px bg-[#87964f]"></span>
+        Sobre nosotros
+      </span>
+
+      <h2 class="text-3xl md:text-5xl font-bold text-[#343d25] mt-5 leading-tight">
+        {about.title}
+      </h2>
+
+      <p class="max-w-2xl text-[#62694f] leading-relaxed text-base md:text-lg mt-6">
+        {about.description}
+      </p>
+    </div>
+
+    <!-- Imagen y contenido -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+      <!-- Imagen -->
+      <div class="lg:col-span-6 relative">
+        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-[#87964f]/60 rounded-tl-2xl"></div>
+
+        <div class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
+          <img
+            src={about.image}
+            alt={`Personal de ${business.name}`}
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#343d25]/25 to-transparent"></div>
+        </div>
+
+        <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-[#87964f]/60 rounded-br-2xl"></div>
+      </div>
+
+      <!-- Misión y visión -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+
+        <!-- Misión -->
+        <article class="relative bg-white rounded-2xl p-7 md:p-9 shadow-sm border border-[#dce3c3]">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#dce3c3] text-[#343d25]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+
+            <h3 class="text-xl md:text-2xl font-semibold text-[#343d25]">
+              Nuestra misión
+            </h3>
+          </div>
+
+          <p class="text-[#62694f] leading-relaxed">
+            {about.mission}
+          </p>
+        </article>
+
+        <!-- Visión -->
+        <article class="relative bg-[#343d25] rounded-2xl p-7 md:p-9 shadow-sm overflow-hidden">
+          <div class="absolute -right-12 -bottom-16 w-48 h-48 rounded-full border border-white/10"></div>
+          <div class="absolute -right-5 -bottom-9 w-32 h-32 rounded-full border border-white/10"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#dce3c3] text-[#343d25]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="25"
+                  height="25"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+
+              <h3 class="text-xl md:text-2xl font-semibold text-white">
+                Nuestra visión
+              </h3>
+            </div>
+
+            <p class="text-[#dce3c3] leading-relaxed">
+              {about.vision}
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+import type { Business } from "../types/business";
+import { Image } from "astro:assets";
+
+interface Props {
+  business: Business;
+}
+
+const { business } = Astro.props;
+const offerings = business.offerings;
+
+// Obtener categorías automáticamente desde los productos
+const categories = [
+  "Todos",
+  ...new Set(offerings.items.map((item) => item.category)),
+];
+---
+
+<section id="productos" data-reveal class="w-full py-20 md:py-10 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Encabezado -->
+    <div class="max-w-2xl mx-auto text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        {offerings.title}
+      </h2>
+
+      <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+        {offerings.description}
+      </p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      {categories.map((category, index) => (
+        <button
+          type="button"
+          data-category-filter={category}
+          aria-pressed={index === 0 ? "true" : "false"}
+          class:list={[
+            "px-6 py-3 rounded-full font-medium text-sm transition-all duration-300",
+            index === 0
+              ? "bg-orange-600 text-white"
+              : "bg-gray-100 text-gray-700 hover:bg-orange-100 hover:text-orange-700"
+          ]}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <!-- Productos -->
+    <div
+      id="products-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+    >
+      {offerings.items.map((item) => (
+        <article
+          data-product-card
+          data-category={item.category}
+          class="group bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300"
+        >
+
+          <!-- Imagen -->
+          <div class="w-full aspect-[5/3] overflow-hidden bg-gray-100">
+            <Image
+              src={item.image}
+              alt={item.name}
+              width={600}
+              height={400}
+              format="webp"
+              quality={75}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+
+          <!-- Información -->
+          <div class="p-4">
+            <span
+              data-category-badge
+              class="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3"
+            >
+              {item.category}
+            </span>
+
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              {item.name}
+            </h3>
+
+            <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+              {item.description}
+            </p>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <span class="text-lg font-bold text-orange-600">
+                C$ {item.price.toFixed(2)}
+              </span>
+            </div>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import "../scripts/products.js";
+  import "../styles/products.css";
+</script>
